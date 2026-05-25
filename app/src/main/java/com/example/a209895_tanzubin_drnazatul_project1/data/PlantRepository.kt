@@ -53,6 +53,7 @@ class PlantRepository(private val dao: PlantDao) {
     // --- Mapping helpers (kept private; only the repository cares about DB models) ---
 
     private fun PlantEntity.toPlantData() = PlantData(
+        id          = id,
         name        = name,
         description = description,
         history     = history,
@@ -62,6 +63,7 @@ class PlantRepository(private val dao: PlantDao) {
     )
 
     private fun PlantData.toPlantEntity() = PlantEntity(
+        id          = id,
         name        = name,
         description = description,
         history     = history,
@@ -72,11 +74,11 @@ class PlantRepository(private val dao: PlantDao) {
     )
 
     suspend fun updatePlant(original: PlantData, updated: PlantData) {
-        dao.updateByName(
-            originalName = original.name,
-            name = updated.name,
+        dao.updateById(
+            id          = original.id,      // ← uses id now, not name
+            name        = updated.name,
             description = updated.description,
-            history = updated.history
+            history     = updated.history
         )
     }
 }

@@ -170,18 +170,14 @@ fun EditPlantScreen(
                     onClick = {
                         selectedPlant?.let { original ->
                             val updated = original.copy(
-                                name = editedName,
+                                name        = editedName,
                                 description = editedDescription,
-                                history = editedHistory
+                                history     = editedHistory
                             )
-                            viewModel.updatePlant(original, updated)
+                            viewModel.updatePlant(original, updated)  // ← original carries the id
                             selectedPlant = null
                         }
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.primary
-                    )
+                    }
                 ) {
                     Text("Save Changes")
                 }

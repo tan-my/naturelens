@@ -1,7 +1,8 @@
 package com.example.a209895_tanzubin_drnazatul_lab05.model
 
-// TASK 2: DATA CLASS, used to show data in more than one place
+// model/PlantData.kt
 data class PlantData(
+    val id: Int = 0,
     val name: String = "",
     val description: String = "",
     val history: String = "",

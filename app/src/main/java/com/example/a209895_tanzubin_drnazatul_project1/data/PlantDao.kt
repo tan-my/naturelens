@@ -28,8 +28,8 @@ interface PlantDao {
     @Query("SELECT * FROM plant_collection WHERE id = :id")
     suspend fun getById(id: Int): PlantEntity?
 
-    @Query("UPDATE plant_collection SET name = :name, description = :description, history = :history WHERE name = :originalName")
-    suspend fun updateByName(originalName: String, name: String, description: String, history: String)
+    @Query("UPDATE plant_collection SET name = :name, description = :description, history = :history WHERE id = :id")
+    suspend fun updateById(id: Int, name: String, description: String, history: String)
 
     // DELETE: Remove a specific plant from the collection.
     @Delete
