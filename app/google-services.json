@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "391211052077",
+    "project_id": "naturelens-299f1",
+    "storage_bucket": "naturelens-299f1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:391211052077:android:e0ea5897c0286ff4439ca4",
+        "android_client_info": {
+          "package_name": "com.example.a209895_tanzubin_drnazatul_lab05"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCSwwF-nAMDWfcDVREw1XHxvd8m8Aj01vE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

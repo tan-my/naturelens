@@ -70,4 +70,13 @@ class PlantRepository(private val dao: PlantDao) {
         imageResId  = imageResId
         // id is left as 0 so Room auto-generates it
     )
+
+    suspend fun updatePlant(original: PlantData, updated: PlantData) {
+        dao.updateByName(
+            originalName = original.name,
+            name = updated.name,
+            description = updated.description,
+            history = updated.history
+        )
+    }
 }

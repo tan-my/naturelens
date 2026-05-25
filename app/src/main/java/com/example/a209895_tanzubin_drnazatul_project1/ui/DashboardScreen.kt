@@ -35,7 +35,9 @@ import com.example.a209895_tanzubin_drnazatul_lab05.datasource.DataSource
 fun DashboardScreen(
     onNavigateToScanner: () -> Unit,
     onNavigateToCollection: () -> Unit,
-    onNavigateToProfile: () -> Unit
+    onNavigateToProfile: () -> Unit,
+    onNavigateToCommunity: () -> Unit = {},   // ← add this
+    onNavigateToEdit: () -> Unit = {}
 ) {
     var plantName by remember { mutableStateOf("") }
     var statusMessage by remember { mutableStateOf("Search for a plant to see details.") }
@@ -49,7 +51,9 @@ fun DashboardScreen(
             BottomNavigationBar(
                 onCameraClick = onNavigateToScanner,
                 onCollectionClick = onNavigateToCollection,
-                onProfileClick = onNavigateToProfile
+                onProfileClick = onNavigateToProfile,
+                onCommunityClick = onNavigateToCommunity,   // ← add this
+                onEditClick = onNavigateToEdit
             )
         }
     ) { innerPadding ->
