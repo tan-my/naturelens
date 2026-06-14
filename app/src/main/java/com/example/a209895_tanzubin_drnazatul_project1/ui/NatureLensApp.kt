@@ -26,7 +26,7 @@ import com.example.a209895_tanzubin_drnazatul_lab05.R
 
 // Only ONE enum declaration
 enum class NatureLensScreen {
-    Dashboard, Scanner, Details, Collection, Profile, Community, EditPlant
+    Dashboard, Scanner, Details, Collection, Profile, Community, EditPlant, AskAi
 }
 
 @Composable
@@ -76,6 +76,9 @@ fun NatureLensApp(viewModel: NatureLensViewModel = viewModel()) {
                         route = NatureLensScreen.Dashboard.name,
                         inclusive = false
                     )
+                },
+                onNavigateToAskAi = {
+                    navController.navigate(NatureLensScreen.AskAi.name)
                 }
             )
         }
@@ -119,6 +122,14 @@ fun NatureLensApp(viewModel: NatureLensViewModel = viewModel()) {
 
         composable(route = NatureLensScreen.EditPlant.name) {
             EditPlantScreen(
+                viewModel = viewModel,
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+
+        // --- Screen #8: AI Identification (Web API / Gemini) ---
+        composable(route = NatureLensScreen.AskAi.name) {
+            AskAiScreen(
                 viewModel = viewModel,
                 onNavigateBack = { navController.popBackStack() }
             )

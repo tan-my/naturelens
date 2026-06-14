@@ -17,5 +17,7 @@ data class PlantEntity(
     val history: String,
     val appearance: String,
     val biology: String,
-    val imageResId: Int
+    val imageResId: Int,
+    // NEW: file path to a camera-captured photo. Null for drawable-based plants.
+    val imagePath: String? = null
 )

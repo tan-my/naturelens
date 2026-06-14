@@ -18,7 +18,7 @@ interface PlantDao {
 
     // INSERT: Add a new plant. REPLACE strategy handles accidental duplicates.
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insert(plant: PlantEntity)
+    suspend fun insert(plant: PlantEntity): Long
 
     // GET ALL: Returns a Flow so the UI auto-updates whenever the DB changes.
     @Query("SELECT * FROM plant_collection ORDER BY id DESC")
@@ -30,6 +30,27 @@ interface PlantDao {
 
     @Query("UPDATE plant_collection SET name = :name, description = :description, history = :history WHERE id = :id")
     suspend fun updateById(id: Int, name: String, description: String, history: String)
+
+    // NEW: Update a plant's identification details after an AI lookup (name, description, history, appearance, biology)
+    @Query(
+        """
+        UPDATE plant_collection
+        SET name = :name,
+            description = :description,
+            history = :history,
+            appearance = :appearance,
+            biology = :biology
+        WHERE id = :id
+        """
+    )
+    suspend fun updateIdentification(
+        id: Int,
+        name: String,
+        description: String,
+        history: String,
+        appearance: String,
+        biology: String
+    )
 
     // DELETE: Remove a specific plant from the collection.
     @Delete

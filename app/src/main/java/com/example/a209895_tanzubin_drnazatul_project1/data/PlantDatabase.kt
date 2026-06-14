@@ -10,13 +10,14 @@ import androidx.room.RoomDatabase
  * The single entry point to the persisted data layer.
  * Uses the Singleton pattern to prevent multiple DB instances opening at once.
  *
- * version = 1  →  bump this (e.g. to 2) whenever you change the schema,
- *                 and provide a Migration or use fallbackToDestructiveMigration()
- *                 during development.
+ * version = 2  →  bumped from 1 because PlantEntity gained the `imagePath` column
+ *                 (added for CameraX photo capture support).
+ *                 fallbackToDestructiveMigration() wipes and recreates the table,
+ *                 which is fine during development.
  */
 @Database(
     entities = [PlantEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false          // Set to true in production for schema history
 )
 abstract class PlantDatabase : RoomDatabase() {

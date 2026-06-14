@@ -49,8 +49,25 @@ class NatureLensViewModel(application: Application) : AndroidViewModel(applicati
 
     // --- Room functions ---
 
+    /**
+     * Sets the "currently being viewed/scanned" plant in short-term memory.
+     *
+     * NOTE: This used to also auto-insert into Room. It no longer does —
+     * camera-captured plants are "unidentified" until the user runs them
+     * through AskAiScreen and explicitly taps "Save to Collection"
+     * (see [savePlantToCollection]). This avoids cluttering the collection
+     * with unidentified placeholder entries.
+     */
     fun setScannedPlant(plant: PlantData) {
         _scannedPlant.value = plant
+    }
+
+    /**
+     * Explicitly persist the current (or given) plant to the local Room database.
+     * Called from DetailsScreen's "Save to Collection" button after a camera
+     * capture, optionally after AI identification has filled in the details.
+     */
+    fun savePlantToCollection(plant: PlantData = _scannedPlant.value) {
         viewModelScope.launch {
             repository.addPlant(plant)
         }

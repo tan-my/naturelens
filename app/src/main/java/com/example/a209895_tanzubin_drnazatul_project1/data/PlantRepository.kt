@@ -28,9 +28,11 @@ class PlantRepository(private val dao: PlantDao) {
     /**
      * Persist a newly scanned plant.
      * Must be called from a coroutine (suspend fun).
+     * Returns the new row's id, so the ViewModel can keep scannedPlant in sync
+     * with its Room-assigned id (useful for later updateIdentification calls).
      */
-    suspend fun addPlant(plant: PlantData) {
-        dao.insert(plant.toPlantEntity())
+    suspend fun addPlant(plant: PlantData): Long {
+        return dao.insert(plant.toPlantEntity())
     }
 
     /**
@@ -50,6 +52,21 @@ class PlantRepository(private val dao: PlantDao) {
         dao.deleteAll()
     }
 
+    /**
+     * Update a plant's identification fields (name/description/history/appearance/biology)
+     * after an AI lookup. Used by AskAiScreen's "Save Identification to Collection" flow.
+     */
+    suspend fun updateIdentification(plant: PlantData) {
+        dao.updateIdentification(
+            id = plant.id,
+            name = plant.name,
+            description = plant.description,
+            history = plant.history,
+            appearance = plant.appearance,
+            biology = plant.biology
+        )
+    }
+
     // --- Mapping helpers (kept private; only the repository cares about DB models) ---
 
     private fun PlantEntity.toPlantData() = PlantData(
@@ -59,7 +76,8 @@ class PlantRepository(private val dao: PlantDao) {
         history     = history,
         appearance  = appearance,
         biology     = biology,
-        imageResId  = imageResId
+        imageResId  = imageResId,
+        imagePath   = imagePath
     )
 
     private fun PlantData.toPlantEntity() = PlantEntity(
@@ -69,8 +87,9 @@ class PlantRepository(private val dao: PlantDao) {
         history     = history,
         appearance  = appearance,
         biology     = biology,
-        imageResId  = imageResId
-        // id is left as 0 so Room auto-generates it
+        imageResId  = imageResId,
+        imagePath   = imagePath
+        // id is left as 0 for new inserts so Room auto-generates it
     )
 
     suspend fun updatePlant(original: PlantData, updated: PlantData) {

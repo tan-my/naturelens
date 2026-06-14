@@ -139,7 +139,7 @@ fun CommunityScreen(
             confirmButton = {
                 Button(
                     onClick = {
-                        if (sharedByName.isNotBlank()) {
+                        if (sharedByName.isNotBlank() && selectedPlantIndex < plantCollection.size) {
                             viewModel.sharePlantToCommunity(
                                 plantCollection[selectedPlantIndex],
                                 sharedByName

@@ -214,7 +214,13 @@ fun EditPlantScreen(
             confirmButton = {
                 Button(
                     onClick = {
-                        plantToDelete?.let { viewModel.deletePlant(it) }
+                        plantToDelete?.let {
+                            viewModel.deletePlant(it)
+                            // Clear selection if we just deleted the plant being edited
+                            if (selectedPlant == it) {
+                                selectedPlant = null
+                            }
+                        }
                         showDeleteDialog = false
                         plantToDelete = null
                     },
